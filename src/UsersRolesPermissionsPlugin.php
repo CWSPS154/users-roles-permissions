@@ -16,7 +16,6 @@ use CWSPS154\UsersRolesPermissions\Http\Middleware\HaveAccess;
 use CWSPS154\UsersRolesPermissions\Http\Middleware\IsActive;
 use CWSPS154\UsersRolesPermissions\Http\Middleware\IsOnline;
 use CWSPS154\UsersRolesPermissions\Models\Permission;
-use ErlandMuchasaj\LaravelGzip\Middleware\GzipEncodeResponse;
 use Filament\Contracts\Plugin;
 use Filament\Panel;
 use Filament\Support\Concerns\EvaluatesClosures;
@@ -62,11 +61,7 @@ class UsersRolesPermissionsPlugin implements Plugin
                 HaveAccess::class,
                 IsActive::class,
                 IsOnline::class,
-            ])->middleware(
-                [
-                    GzipEncodeResponse::class,
-                ]
-            );
+            ]);
     }
 
     public function boot(Panel $panel): void
