@@ -9,6 +9,7 @@
 namespace CWSPS154\UsersRolesPermissions\Filament\Clusters\UserManager\Resources;
 
 use CWSPS154\UsersRolesPermissions\Models\Permission;
+use Filament\Actions;
 use Filament\Clusters\Cluster;
 use Filament\Facades\Filament;
 use Filament\Infolists\Components\IconEntry;
@@ -18,9 +19,9 @@ use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 use Filament\Resources\Resource;
 use Filament\Tables;
-use Filament\Tables\Actions\ActionGroup;
-use Filament\Tables\Actions\ExportAction;
-use Filament\Tables\Actions\ImportAction;
+use Filament\Actions\ActionGroup;
+use Filament\Actions\ExportAction;
+use Filament\Actions\ImportAction;
 use Filament\Tables\Table;
 use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Database\Eloquent\Builder;
@@ -66,7 +67,7 @@ class PermissionResource extends Resource
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->actions([
-                Tables\Actions\ViewAction::make()->slideOver()->hiddenLabel(),
+                Actions\ViewAction::make()->slideOver()->hiddenLabel(),
             ])
             ->headerActions(
                 ActionGroup::make([
