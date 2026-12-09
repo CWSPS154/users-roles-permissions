@@ -5,6 +5,7 @@ namespace CWSPS154\UsersRolesPermissions\Tests;
 use CWSPS154\UsersRolesPermissions\Filament\Clusters\UserManager\Resources\PermissionResource;
 use CWSPS154\UsersRolesPermissions\Filament\Clusters\UserManager\Resources\RoleResource;
 use CWSPS154\UsersRolesPermissions\Filament\Clusters\UserManager\Resources\UserResource;
+use CWSPS154\UsersRolesPermissions\Filament\Clusters\UserManager\Resources\UserResource\Pages\EditProfile;
 use Filament\Schemas\Schema;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
@@ -27,6 +28,7 @@ final class FilamentResourceSchemaTest extends TestCase
             'permission infolist' => [PermissionResource::class, 'infolist'],
             'role form' => [RoleResource::class, 'form'],
             'user form' => [UserResource::class, 'form'],
+            'profile form' => [EditProfile::class, 'form'],
         ];
     }
 }
