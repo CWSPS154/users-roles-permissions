@@ -33,7 +33,6 @@ class UsersRolesPermissionsServiceProvider extends PackageServiceProvider
     {
         $package->name(self::$name)
             ->hasConfigFile()
-            ->hasViews()
             ->hasTranslations()
             ->hasMigrations(
                 [
