@@ -264,21 +264,21 @@ class UserResource extends Resource
 
     public static function canViewAny(): bool
     {
-        return static::$cluster::checkAccess('getCanViewAnyUser');
+        return static::getCluster()::checkAccess('getCanViewAnyUser');
     }
 
     public static function canCreate(): bool
     {
-        return static::$cluster::checkAccess('getCanCreateUser');
+        return static::getCluster()::checkAccess('getCanCreateUser');
     }
 
     public static function canEdit(Model $record): bool
     {
-        return static::$cluster::checkAccess('getCanEditUser', $record);
+        return static::getCluster()::checkAccess('getCanEditUser', $record);
     }
 
     public static function canDelete(Model $record): bool
     {
-        return static::$cluster::checkAccess('getCanDeleteUser', $record);
+        return static::getCluster()::checkAccess('getCanDeleteUser', $record);
     }
 }
