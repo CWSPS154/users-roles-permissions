@@ -33,7 +33,7 @@ composer require cwsps154/users-roles-permissions
 ```
 ## Usage/Examples
 
-Add this into your Filament `PannelProvider` class `panel()`
+Add this into your Filament `PanelProvider` class `panel()`
 ```php
 use CWSPS154\UsersRolesPermissions\UsersRolesPermissionsPlugin;
 
