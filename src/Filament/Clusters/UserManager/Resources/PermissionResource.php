@@ -57,12 +57,12 @@ class PermissionResource extends Resource
                     ->boolean(),
                 Tables\Columns\TextColumn::make('created_at')
                     ->label(__('users-roles-permissions::users-roles-permissions.permission.resource.table.created-at'))
-                    ->dateTime(static::$cluster::DEFAULT_DATETIME_FORMAT)
+                    ->dateTime(static::getCluster()::DEFAULT_DATETIME_FORMAT)
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
                 Tables\Columns\TextColumn::make('updated_at')
                     ->label(__('users-roles-permissions::users-roles-permissions.permission.resource.table.updated-at'))
-                    ->dateTime(static::$cluster::DEFAULT_DATETIME_FORMAT)
+                    ->dateTime(static::getCluster()::DEFAULT_DATETIME_FORMAT)
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
@@ -73,11 +73,11 @@ class PermissionResource extends Resource
                 ActionGroup::make([
                     ExportAction::make()
                         ->exporter(config('users-roles-permissions.export.permission'))->visible(function () {
-                            return static::$cluster::checkAccess('getCanCreatePermission') && static::$cluster::checkAccess('getCanCreatePermission');
+                            return static::getCluster()::checkAccess('getCanCreatePermission') && static::getCluster()::checkAccess('getCanCreatePermission');
                         }),
                     ImportAction::make()
                         ->importer(config('users-roles-permissions.import.permission'))->visible(function () {
-                            return static::$cluster::checkAccess('getCanCreatePermission') && static::$cluster::checkAccess('getCanCreatePermission');
+                            return static::getCluster()::checkAccess('getCanCreatePermission') && static::getCluster()::checkAccess('getCanCreatePermission');
                         }),
                 ])->icon('heroicon-o-circle-stack')
             );
@@ -129,7 +129,7 @@ class PermissionResource extends Resource
      */
     public static function getCluster(): ?string
     {
-        return static::$cluster = config('users-roles-permissions.cluster');
+        return config('users-roles-permissions.cluster');
     }
 
     public static function getPages(): array
@@ -156,6 +156,6 @@ class PermissionResource extends Resource
 
     public static function canViewAny(): bool
     {
-        return static::$cluster::checkAccess('getCanViewAnyPermission');
+        return static::getCluster()::checkAccess('getCanViewAnyPermission');
     }
 }

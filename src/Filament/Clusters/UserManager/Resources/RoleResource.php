@@ -103,12 +103,12 @@ class RoleResource extends Resource
                     ->boolean(),
                 Tables\Columns\TextColumn::make('created_at')
                     ->label(__('users-roles-permissions::users-roles-permissions.role.resource.table.created-at'))
-                    ->dateTime(static::$cluster::DEFAULT_DATETIME_FORMAT)
+                    ->dateTime(static::getCluster()::DEFAULT_DATETIME_FORMAT)
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
                 Tables\Columns\TextColumn::make('updated_at')
                     ->label(__('users-roles-permissions::users-roles-permissions.role.resource.table.updated-at'))
-                    ->dateTime(static::$cluster::DEFAULT_DATETIME_FORMAT)
+                    ->dateTime(static::getCluster()::DEFAULT_DATETIME_FORMAT)
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
@@ -124,7 +124,7 @@ class RoleResource extends Resource
             ->bulkActions([
                 Actions\BulkActionGroup::make([
                     Actions\DeleteBulkAction::make()->visible(function () {
-                        return static::$cluster::checkAccess('getCanDeleteRole');
+                        return static::getCluster()::checkAccess('getCanDeleteRole');
                     }),
                 ]),
             ]);
@@ -135,7 +135,7 @@ class RoleResource extends Resource
      */
     public static function getCluster(): ?string
     {
-        return static::$cluster = config('users-roles-permissions.cluster');
+        return config('users-roles-permissions.cluster');
     }
 
     public static function getPages(): array
@@ -162,21 +162,21 @@ class RoleResource extends Resource
 
     public static function canViewAny(): bool
     {
-        return static::$cluster::checkAccess('getCanViewAnyRole');
+        return static::getCluster()::checkAccess('getCanViewAnyRole');
     }
 
     public static function canCreate(): bool
     {
-        return static::$cluster::checkAccess('getCanCreateRole');
+        return static::getCluster()::checkAccess('getCanCreateRole');
     }
 
     public static function canEdit(Model $record): bool
     {
-        return static::$cluster::checkAccess('getCanEditRole', $record);
+        return static::getCluster()::checkAccess('getCanEditRole', $record);
     }
 
     public static function canDelete(Model $record): bool
     {
-        return static::$cluster::checkAccess('getCanDeleteRole', $record);
+        return static::getCluster()::checkAccess('getCanDeleteRole', $record);
     }
 }
