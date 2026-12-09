@@ -10,14 +10,15 @@ namespace CWSPS154\UsersRolesPermissions\Filament\Clusters\UserManager\Resources
 
 use App\Models\User;
 use CWSPS154\UsersRolesPermissions\Filament\Clusters\UserManager;
+use Filament\Actions;
 use Filament\Clusters\Cluster;
 use Filament\Facades\Filament;
 use Filament\Forms;
 use Filament\Forms\Components\SpatieMediaLibraryFileUpload;
-use Filament\Forms\Form;
+use Filament\Schemas\Schema;
 use Filament\Resources\Resource;
 use Filament\Tables;
-use Filament\Tables\Actions\ActionGroup;
+use Filament\Actions\ActionGroup;
 use Filament\Tables\Table;
 use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Database\Eloquent\Builder;
@@ -34,10 +35,10 @@ class UserResource extends Resource
 
     protected static ?string $recordTitleAttribute = 'name';
 
-    public static function form(Form $form): Form
+    public static function form(Schema $schema): Schema
     {
-        return $form
-            ->schema([
+        return $schema
+            ->components([
                 Forms\Components\TextInput::make('name')
                     ->label(__('users-roles-permissions::users-roles-permissions.user.resource.form.name'))
                     ->required()
@@ -85,8 +86,7 @@ class UserResource extends Resource
                     ->conversion('avatar')
                     ->image()
                     ->maxSize(2048)
-                    ->label(__('users-roles-permissions::users-roles-permissions.user.resource.form.profile-image'))
-                    ->optimize('webp'),
+                    ->label(__('users-roles-permissions::users-roles-permissions.user.resource.form.profile-image')),
             ]);
     }
 
@@ -172,15 +172,15 @@ class UserResource extends Resource
             ])
             ->actions(
                 ActionGroup::make([
-                    Tables\Actions\EditAction::make()->slideOver()->visible(function ($record) {
+                    Actions\EditAction::make()->slideOver()->visible(function ($record) {
                         return ! (auth()->id() === $record->id);
                     }),
-                    Tables\Actions\DeleteAction::make()->visible(function ($record) {
+                    Actions\DeleteAction::make()->visible(function ($record) {
                         return ! (auth()->id() === $record->id);
                     }),
-                    Tables\Actions\ForceDeleteAction::make(),
-                    Tables\Actions\RestoreAction::make(),
-                    Tables\Actions\Action::make('Profile')
+                    Actions\ForceDeleteAction::make(),
+                    Actions\RestoreAction::make(),
+                    Actions\Action::make('Profile')
                         ->label(__('users-roles-permissions::users-roles-permissions.user.resource.table.actions.edit-profile'))
                         ->icon('heroicon-o-user')
                         ->url(Filament::getProfileUrl())->visible(function ($record) {
@@ -193,14 +193,14 @@ class UserResource extends Resource
                 ])
             )
             ->bulkActions([
-                Tables\Actions\BulkActionGroup::make([
-                    Tables\Actions\DeleteBulkAction::make()->visible(function () {
+                Actions\BulkActionGroup::make([
+                    Actions\DeleteBulkAction::make()->visible(function () {
                         return UserManager::checkAccess('getCanDeleteUser');
                     }),
-                    Tables\Actions\ForceDeleteBulkAction::make()->visible(function () {
+                    Actions\ForceDeleteBulkAction::make()->visible(function () {
                         return UserManager::checkAccess('getCanDeleteUser');
                     }),
-                    Tables\Actions\RestoreBulkAction::make()->visible(function () {
+                    Actions\RestoreBulkAction::make()->visible(function () {
                         return UserManager::checkAccess('getCanEditUser');
                     }),
                 ]),

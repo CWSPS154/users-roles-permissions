@@ -9,18 +9,19 @@
 namespace CWSPS154\UsersRolesPermissions\Filament\Clusters\UserManager\Resources;
 
 use CWSPS154\UsersRolesPermissions\Models\Permission;
+use Filament\Actions;
 use Filament\Clusters\Cluster;
 use Filament\Facades\Filament;
 use Filament\Infolists\Components\IconEntry;
 use Filament\Infolists\Components\RepeatableEntry;
-use Filament\Infolists\Components\Section;
 use Filament\Infolists\Components\TextEntry;
-use Filament\Infolists\Infolist;
+use Filament\Schemas\Components\Section;
+use Filament\Schemas\Schema;
 use Filament\Resources\Resource;
 use Filament\Tables;
-use Filament\Tables\Actions\ActionGroup;
-use Filament\Tables\Actions\ExportAction;
-use Filament\Tables\Actions\ImportAction;
+use Filament\Actions\ActionGroup;
+use Filament\Actions\ExportAction;
+use Filament\Actions\ImportAction;
 use Filament\Tables\Table;
 use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Database\Eloquent\Builder;
@@ -66,7 +67,7 @@ class PermissionResource extends Resource
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->actions([
-                Tables\Actions\ViewAction::make()->slideOver()->hiddenLabel(),
+                Actions\ViewAction::make()->slideOver()->hiddenLabel(),
             ])
             ->headerActions(
                 ActionGroup::make([
@@ -82,10 +83,10 @@ class PermissionResource extends Resource
             );
     }
 
-    public static function infolist(Infolist $infolist): Infolist
+    public static function infolist(Schema $schema): Schema
     {
-        return $infolist
-            ->schema([
+        return $schema
+            ->components([
                 Section::make([
                     TextEntry::make('name')
                         ->label(__('users-roles-permissions::users-roles-permissions.permission.resource.form.name')),
@@ -99,8 +100,9 @@ class PermissionResource extends Resource
                     IconEntry::make('status')
                         ->label(__('users-roles-permissions::users-roles-permissions.permission.resource.form.status'))
                         ->boolean(),
-                ])->columns(4),
+                ])->columns(4)->columnSpanFull(),
                 Section::make(__('users-roles-permissions::users-roles-permissions.permission.resource.form.children'))
+                    ->columnSpanFull()
                     ->schema([
                         RepeatableEntry::make('children')
                             ->hiddenLabel()
