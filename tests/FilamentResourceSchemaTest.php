@@ -65,9 +65,11 @@ final class FilamentResourceSchemaTest extends TestCase
     {
         $this->assertSame(UserManager::class, UserResource::getCluster());
         $this->assertNull(HostResourceFixture::getCluster());
+        $this->assertSame('Host Tools', HostResourceFixture::getNavigationGroup());
     }
 }
 
 final class HostResourceFixture extends Resource
 {
+    protected static string|\UnitEnum|null $navigationGroup = 'Host Tools';
 }
