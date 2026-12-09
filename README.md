@@ -28,6 +28,9 @@ $panel->databaseNotifications() //need to see the export files for the permissio
     ->databaseTransactions() //optional
     ->plugins([UsersRolesPermissionsPlugin::make()]); //required to enable this extension
 ```
+
+Register the plugin on the application's existing panel. The plugin discovers the package's Users Manager cluster on that panel; it does not create or register a separate panel, and it does not change the application's resource discovery namespace.
+
 You can also update UserResource using `setUserResource(UserResource::class)` in the plugin
 ```php
 use CWSPS154\UsersRolesPermissions\UsersRolesPermissionsPlugin;

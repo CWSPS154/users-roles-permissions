@@ -127,7 +127,7 @@ class PermissionResource extends Resource
      */
     public static function getCluster(): ?string
     {
-        return static::$cluster = config('users-roles-permissions.cluster');
+        return config('users-roles-permissions.cluster');
     }
 
     public static function getPages(): array
