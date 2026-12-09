@@ -3,13 +3,21 @@
 
 ![Logo](screenshorts/code-with-sps-154-users-roles-permissions.jpg)
 
-Filament User & Roles & Permissions for Filament v4.
+Filament User & Roles & Permissions for Filament v5.
 
 ## Requirements
 
-- PHP 8.2+
-- Laravel 10.0+
-- Filament 4.0+
+| Package | PHP | Laravel | Filament |
+| --- | --- | --- | --- |
+| 2.x | 8.3+ | 13 | 5 |
+| 1.x | 8.2+ | 12 | 4 |
+
+Filament 4 projects should stay on `1.x`.
+
+## Upgrading from 1.x
+
+- Upgrade your application to Filament 5 first, then run `composer require cwsps154/users-roles-permissions:^2.0`.
+- `wildside/userstamps` is now `^4.0`, which moved its trait to `Mattiverse\Userstamps\Traits\Userstamps`. If your own models use that trait directly, update the import.
 
 ## Installation
 
