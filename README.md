@@ -10,9 +10,14 @@ Filament User & Roles & Permissions for Filament v5.
 | Package | PHP | Laravel | Filament |
 | --- | --- | --- | --- |
 | 2.x | 8.3+ | 13 | 5 |
-| 1.x | 8.2+ | 12 | 4 |
+| 1.0.4 – 1.0.5 | 8.2+ | 12 | 4 |
+| 1.0.0 – 1.0.3 | 8.2+ | 11+ | 3 |
 
-Filament 4 projects should stay on `1.x`.
+Filament 4 projects should stay on `^1.0`. Filament 3 projects should pin `1.0.3`:
+
+```shell
+composer require cwsps154/users-roles-permissions:1.0.3
+```
 
 ## Upgrading from 1.x
 
