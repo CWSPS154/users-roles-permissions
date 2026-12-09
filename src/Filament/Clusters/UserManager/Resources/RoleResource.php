@@ -12,7 +12,7 @@ use CodeWithDennis\FilamentSelectTree\SelectTree;
 use CWSPS154\UsersRolesPermissions\Models\Role;
 use Filament\Clusters\Cluster;
 use Filament\Forms;
-use Filament\Forms\Form;
+use Filament\Schemas\Schema;
 use Filament\Forms\Get;
 use Filament\Resources\Resource;
 use Filament\Tables;
@@ -26,10 +26,10 @@ class RoleResource extends Resource
 {
     protected static ?string $model = Role::class;
 
-    public static function form(Form $form): Form
+    public static function form(Schema $schema): Schema
     {
-        return $form
-            ->schema([
+        return $schema
+            ->components([
                 Forms\Components\TextInput::make('role')
                     ->label(__('users-roles-permissions::users-roles-permissions.role.resource.form.name'))
                     ->required()

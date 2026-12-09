@@ -14,7 +14,7 @@ use Filament\Clusters\Cluster;
 use Filament\Facades\Filament;
 use Filament\Forms;
 use Filament\Forms\Components\SpatieMediaLibraryFileUpload;
-use Filament\Forms\Form;
+use Filament\Schemas\Schema;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Actions\ActionGroup;
@@ -34,10 +34,10 @@ class UserResource extends Resource
 
     protected static ?string $recordTitleAttribute = 'name';
 
-    public static function form(Form $form): Form
+    public static function form(Schema $schema): Schema
     {
-        return $form
-            ->schema([
+        return $schema
+            ->components([
                 Forms\Components\TextInput::make('name')
                     ->label(__('users-roles-permissions::users-roles-permissions.user.resource.form.name'))
                     ->required()
@@ -85,8 +85,7 @@ class UserResource extends Resource
                     ->conversion('avatar')
                     ->image()
                     ->maxSize(2048)
-                    ->label(__('users-roles-permissions::users-roles-permissions.user.resource.form.profile-image'))
-                    ->optimize('webp'),
+                    ->label(__('users-roles-permissions::users-roles-permissions.user.resource.form.profile-image')),
             ]);
     }
 
