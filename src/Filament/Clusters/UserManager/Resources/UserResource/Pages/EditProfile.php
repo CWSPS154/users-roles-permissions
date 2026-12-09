@@ -12,42 +12,30 @@ namespace CWSPS154\UsersRolesPermissions\Filament\Clusters\UserManager\Resources
 
 use App\Models\User;
 use CWSPS154\UsersRolesPermissions\Filament\Clusters\UserManager;
-use Exception;
-use Filament\Forms\Components\Section;
 use Filament\Forms\Components\SpatieMediaLibraryFileUpload;
-use Filament\Forms\Form;
+use Filament\Schemas\Components\Section;
+use Filament\Schemas\Schema;
 use Illuminate\Support\Facades\Http;
 use Ysfkaya\FilamentPhoneInput\Forms\PhoneInput;
 use Ysfkaya\FilamentPhoneInput\PhoneInputNumberType;
 
-class EditProfile extends \Filament\Pages\Auth\EditProfile
+class EditProfile extends \Filament\Auth\Pages\EditProfile
 {
-    /**
-     * @return array<int | string, string | Form>
-     *
-     * @throws Exception
-     */
-    protected function getForms(): array
+    public function form(Schema $schema): Schema
     {
-        return [
-            'form' => $this->form(
-                $this->makeForm()
+        return $schema
+            ->components([
+                Section::make()
                     ->schema([
-                        Section::make()
-                            ->schema([
-                                $this->profileImageComponent(),
-                                $this->getNameFormComponent(),
-                                $this->getEmailFormComponent(),
-                                $this->getMobileNumberComponent(),
-                                $this->getPasswordFormComponent(),
-                                $this->getPasswordConfirmationFormComponent(),
-                            ])])
-                    ->operation('edit')
-                    ->model($this->getUser())
-                    ->statePath('data')
-                    ->inlineLabel(! static::isSimple()),
-            ),
-        ];
+                        $this->profileImageComponent(),
+                        $this->getNameFormComponent(),
+                        $this->getEmailFormComponent(),
+                        $this->getMobileNumberComponent(),
+                        $this->getPasswordFormComponent(),
+                        $this->getPasswordConfirmationFormComponent(),
+                        $this->getCurrentPasswordFormComponent(),
+                    ]),
+            ]);
     }
 
     /**
