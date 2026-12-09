@@ -36,7 +36,7 @@ class UserSeeder extends Seeder
             User::create([
                 'name' => 'Admin',
                 'email' => 'admin@gmail.com',
-                'mobile' => '1234567890',
+                'mobile' => '+12015550123',
                 'email_verified_at' => now(),
                 'password' => Hash::make('admin@123'),
                 'is_admin' => true,

@@ -24,7 +24,7 @@ class RouteHas implements ValidationRule
     public function __construct(
         ?array $panel_ids = null
     ) {
-        $this->panel_ids = $panel_ids;
+        $this->panel_ids = $panel_ids ?? [];
     }
 
     /**
