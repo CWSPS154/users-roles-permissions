@@ -40,7 +40,7 @@ class PermissionImporter extends Importer
                 ->requiredMapping(),
             ImportColumn::make('route')
                 ->helperText(__('users-roles-permissions::users-roles-permissions.permission.import.helper-text.route'))
-                ->rules([new RouteHas])
+                ->rules(fn (array $data): array => [new RouteHas((array) ($data['panel_ids'] ?? []))])
                 ->requiredMapping(),
             ImportColumn::make('parent')
                 ->helperText(__('users-roles-permissions::users-roles-permissions.permission.import.helper-text.parent'))
