@@ -100,8 +100,9 @@ class PermissionResource extends Resource
                     IconEntry::make('status')
                         ->label(__('users-roles-permissions::users-roles-permissions.permission.resource.form.status'))
                         ->boolean(),
-                ])->columns(4),
+                ])->columns(4)->columnSpanFull(),
                 Section::make(__('users-roles-permissions::users-roles-permissions.permission.resource.form.children'))
+                    ->columnSpanFull()
                     ->schema([
                         RepeatableEntry::make('children')
                             ->hiddenLabel()
